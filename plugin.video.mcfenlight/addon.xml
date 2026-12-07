@@ -1,4 +1,4 @@
-<addon id="plugin.video.mcfenlight" name="McFenlight" provider-name="amactv" version="2.3.10">
+<addon id="plugin.video.mcfenlight" name="McFenlight" provider-name="amactv" version="2.3.11">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" version="2.19.1"/>
@@ -11,6 +11,10 @@
             <item library="resources/lib/context_find.py">
                 <label>[COLOR FF54C9F0]McFen: Find[/COLOR]</label>
                 <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)] + !String.Contains(Container.PluginName,mcfenlight) + !String.Contains(ListItem.FileNameAndPath,plugin.video.mcfenlight) + !String.Contains(ListItem.FolderPath,plugin.video.mcfenlight)</visible>
+            </item>
+            <item library="resources/lib/context_find_fav.py">
+                <label>[COLOR FF54C9F0]McFen: Find[/COLOR]</label>
+                <visible>[String.StartsWith(ListItem.FileNameAndPath,favourites://) | String.StartsWith(ListItem.FolderPath,favourites://) | Window.IsActive(favouritesbrowser)] + [String.Contains(ListItem.FileNameAndPath,plugin.video.mcfenlight) | String.Contains(ListItem.FolderPath,plugin.video.mcfenlight)]</visible>
             </item>
             <item library="resources/lib/context_play.py">
                 <label>[COLOR FF54C9F0]McFen: Play[/COLOR]</label>
